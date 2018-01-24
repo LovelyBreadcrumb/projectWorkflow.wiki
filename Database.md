@@ -11,8 +11,15 @@ The *PROJECT_ID* is a unique identifier used to link data from other tables with
 
 ### Attachments table
 ```
+CREATE TABLE `attachments` (
+	`PROJECT_ID`	INTEGER,
+	`ATTACHMENT_NAME`	TEXT,
+	`ATTACHMENT_PATH`	TEXT UNIQUE,
+	`ATTACHMENT_ADDED_DATE`	TEXT,
+	`ATTACHMENT_ADDED_BY`	TEXT
+)
 ```
-All files attached to a project (whether during creation or subsequently) are stored in a directory named after that project's ID. Details of each attachment are recorded in this table.
+All files attached to a project (whether during creation or subsequently) are stored in a directory named after that project's ID. Each attachment has a user-friendly *ATTACHMENT_NAME* and a `<a href=[] download></a>`-type link to the *ATTACHMENT_PAH* can be used to download a copy. *ATTACHMENT_ADDED_DATE* and *ATTACHMENT_ADDED_BY* should be set automatically as an attachment is uploaded.
 
 ### Flags table
 ```
@@ -30,20 +37,39 @@ CREATE TABLE `flags` (
 
 ### Tags table
 ```
+CREATE TABLE `tags` (
+	`PROJECT_ID`	INTEGER,
+	`TAG_TEXT`	TEXT
+)
 ```
 All tags currently assigned to a project are recorded in the tags table. A single project may have multiple tags and a single tag may be assigned to multiple projects.
 
 ### Status table
 ```
+CREATE TABLE `status` (
+	`PROJECT_ID`	INTEGER,
+	`STATUS_TEXT`	INTEGER,
+	`STATUS_DATE`	INTEGER
+)
 ```
-The statuses assigned to each project are recorded in the status table. While a single project can have multiple statuses assigned in this table, only the one with the most recent date is considered it's current status. All others are recorded for reporting & auditing purposes.
+The statuses assigned to each project are recorded in the status table. While a single project can have multiple statuses assigned in this table, only the one with the most recent *STATUS_DATE* is considered it's current status. All others are recorded for reporting & auditing purposes (a status in this table is never deleted or updated). *STATUS_TEXT* corresponds with one of the *STATUS* or *PRINT_STATUS* values in the flags table.
 
-### Team table
+### User table
 ```
+CREATE TABLE `users` (
+	`USER_USERNAME`	TEXT UNIQUE,
+	`USER_NAME`	TEXT,
+	`USER_DEPARTMENT`	TEXT,
+	`USER_LEVEL`	INTEGER
+)
 ```
-Details of all team members are recorded in the Team table. Individuals' usernames in here match those used to access their laptops and access permissions are controlled via the settings in this table.
+Details of all team members are recorded in the user table. An individual's *USER_USERNAME* matches that used to access their computer and access permissions are controlled via the value of USER_LEVEL*. *USER_NAME* is the name by which they are identified on the front end and can be used alongside the *USER_DEPARTMENT* for assigning projects.
 
-## Assigned table
+### Assigned table
 ```
+CREATE TABLE `assigned` (
+	`PROJECT_ID`	INTEGER,
+	`USER_USERNAME`	TEXT
+)
 ```
 All designers assigned to work on a particular project are recorded in the assigned table. A single project may have multiple designers assigned and a single designer may be assigned to multiple projects.
