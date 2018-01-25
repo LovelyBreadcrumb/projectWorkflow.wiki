@@ -3,11 +3,12 @@
 ```
 CREATE TABLE "projects" (
 	`PROJECT_ID`	INTEGER PRIMARY KEY AUTOINCREMENT,
+	`PROJECT_TYPE`	TEXT,
 	`PROJECT_NAME`	TEXT,
 	`PROJECT_BODY`	TEXT
 )
 ```
-The *PROJECT_ID* is a unique identifier used to link data from other tables with a particular project. *PROJECT_NAME* is displayed on the index page and is intended to be a brief (define character limit - @PangolinPaw) title for the project. *PROJECT_BODY* contains the main body of the project (usually it's description or a populated brief) in Markdown. This content is converted to HTML using [showdown](https://github.com/showdownjs/showdown) before it is displayed on the front end.
+The *PROJECT_ID* is a unique identifier used to link data from other tables with a particular project. *PROJECT_TYPE* distinguishes between print & other deliverables to allow for the appropriate statuses to be available in the progress reports.  *PROJECT_NAME* is displayed on the index page and is intended to be a brief (define character limit - @PangolinPaw) title for the project. *PROJECT_BODY* contains the main body of the project (usually it's description or a populated brief) in Markdown. This content is converted to HTML using [showdown](https://github.com/showdownjs/showdown) before it is displayed on the front end.
 
 ### Attachments table
 ```
